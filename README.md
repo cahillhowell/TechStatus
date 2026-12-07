@@ -1,4 +1,4 @@
-# TechStatus V0.1.1
+# TechStatus V0.1.2
 Standalone repair order status tracker for technicians, part of TechLog Suite. No integration with TechLog, network service, or shared data.
 
 ## Run
@@ -15,3 +15,6 @@ Start empty. Enter an assigned RO, add lines of different payment types, record 
 
 ## V0.1.1
 The Update status dialog now loads existing notes and saves edits alongside status and waiting reason, including notes-only changes. Existing storage key and schema are unchanged.
+
+## V0.1.2
+Versioned script URL prevents reuse of old cached JavaScript. Quick status saves explicitly read the form and persist notes, status and waiting reason before refreshing the dashboard. Storage key unchanged.
