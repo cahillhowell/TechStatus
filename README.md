@@ -2,7 +2,7 @@
 Standalone repair order status tracker for technicians, part of TechLog Suite. No integration with TechLog, network service, or shared data.
 
 ## Run
-Test the site here ------  pending public URL
+Test the site here (https://cahillhowell.github.io/TechStatus/)  pending public URL
 
 ## Workflow
 Add an RO number, optional tag, year, make, model, service writer, notes and repair lines. Track Diagnosing, Waiting (with reason), Ready for repair and Completed. Change status directly from cards. Completed orders remain in the RO Log. Search and filter there; edit to correct or delete an order. Status is RO-level only in this release. Completed count is cumulative, not daily.
