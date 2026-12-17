@@ -11,7 +11,7 @@ const COLORS = ["#38bdf8", "#fbbf24", "#a78bfa", "#4ade80"];
 const CHECKS = [
   ["qc", "Sent to QC"],
   ["partsReturn", "Parts/Core return"],
-  ["mpi", "MPI completed"],
+  ["mpi", "Video MPI completed"],
 ];
 const TYPES = ["Warranty", "Customer pay", "Internal"];
 const $ = (id) => document.getElementById(id);
@@ -149,10 +149,34 @@ if (typeof document !== "undefined") {
     return s ? new Date(s).toLocaleDateString() : "";
   }
   function cardDetails(r) {
-    return `<section class="card-details"><h4>Repair lines &amp; labor hours</h4>${r.lines.map((l, i) => `<div class="labor-row"><div><strong>Line ${esc(l.number)} · ${esc(l.type)}</strong><p>${esc(l.description)}</p></div><label>Hours<input type="number" inputmode="decimal" min="0" step="any" data-hours="${i}" data-ro="${esc(r.id)}" aria-label="Labor hours for line ${esc(l.number)}" value="${esc(l.hours ?? "")}" placeholder="0.0"></label></div>`).join("") || "<small>No repair lines. Use Edit RO to add a line.</small>"}<p class="labor-total">Total labor: <strong data-total>${hoursTotal(r.lines)}</strong> hr</p><h4>Workshop checklist</h4><div class="checklist">${CHECKS.map(([key, label]) => `<label><input type="checkbox" data-check="${key}" data-ro="${esc(r.id)}" ${r[key] === true ? "checked" : ""}>${label}</label>`).join("")}</div></section>`;
+    return `<section class="card-details"><h4>Workshop checklist</h4><div class="checklist">${CHECKS.map(([key, label]) => `<label><input type="checkbox" data-check="${key}" data-ro="${esc(r.id)}" ${r[key] === true ? "checked" : ""}>${label}</label>`).join("")}</div></section>`;
   }
   function card(r) {
-    return `<article class="card"><div class="row between"><h3>RO #${esc(r.ro)}</h3><small>${r.tag ? "TAG #" + esc(r.tag) : ""}</small></div><p>${esc(r.year)} ${esc(r.make)} ${esc(r.model)}</p><p class="status" style="color:${COLORS[STATUSES.indexOf(r.status)] || "#a5b4c8"}">● ${esc(r.status)}</p>${r.reason ? `<p class="muted">${esc(r.reason)}</p>` : ""}${r.notes ? `<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.notes)}</p>` : ""}<small>${r.advisor ? "Advisor: " + esc(r.advisor) + " · " : ""}${r.lines.length} repair line(s) · ${r.completedAt ? "Completed " + date(r.completedAt) : "Received " + date(r.createdAt)}</small>${cardDetails(r)}<div class="row" style="margin-top:12px"><button data-edit="${esc(r.id)}">Edit RO</button><button data-status="${esc(r.id)}">Update status</button></div></article>`;
+    return `<article class="card"><div class="row between"><h3>RO #${esc(r.ro)}</h3><small>${r.tag ? "TAG #" + esc(r.tag) : ""}</small></div><p>${esc(r.year)} ${esc(r.make)} ${esc(r.model)}</p><p class="status" style="color:${COLORS[STATUSES.indexOf(r.status)] || "#a5b4c8"}">● ${esc(r.status)}</p>${r.reason ? `<p class="muted">${esc(r.reason)}</p>` : ""}${r.notes ? `<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.notes)}</p>` : ""}<small>${r.advisor ? "Advisor: " + esc(r.advisor) + " · " : ""}${r.lines.length} repair line${r.lines.length === 1 ? "" : "s"} · ${r.completedAt ? "Completed " + date(r.completedAt) : "Received " + date(r.createdAt)}</small>${cardDetails(r)}<div class="row" style="margin-top:12px"><button data-edit="${esc(r.id)}">Edit RO</button><button data-status="${esc(r.id)}">Update status</button></div></article>`;
+  }
+  function hoursView() {
+    const entries = records.flatMap((ro) =>
+      ro.lines.map((line, index) => ({ ro, line, index })),
+    );
+    const total = (rows) => hoursTotal(rows.map(({ line }) => line));
+    const sections = TYPES.map((type) => {
+      const rows = entries.filter(({ line }) => line.type === type);
+      const links = rows.map(({ ro, line, index }) => {
+        const hours = line.hours == null || line.hours === ""
+          ? "Unset" : esc(line.hours) + " hr";
+        return `<button class="source" data-edit="${esc(ro.id)}" data-line="${index}">
+          <span>RO #${esc(ro.ro)} · Line ${esc(line.number)}</span>
+          <strong>${hours} ›</strong></button>`;
+      }).join("");
+      return `<section class="card"><h3 class="subtotal">${type}
+        <span>${total(rows)} hr</span></h3>
+        ${links || "<small>No repair lines</small>"}</section>`;
+    });
+    return `<h2>Labor hours</h2>
+      <div class="card"><small>All active and completed repair orders</small>
+      <strong class="number">${total(entries)} hr</strong>
+      <small>Select a line to review or edit its hours.</small></div>
+      ${sections.join("")}`;
   }
   function render() {
     if (!records) return;
@@ -169,6 +193,8 @@ if (typeof document !== "undefined") {
     let html = "";
     if (page === "dashboard") {
       html = `<h2>Workload dashboard</h2><div class="card"><small>Active repair orders</small><span class="number accent">${active.length}</span><small>${c[2]} vehicle${c[2] === 1 ? "" : "s"} ready for repair</small></div><div class="grid">${STATUSES.map((s, i) => `<button class="card" style="text-align:left" data-filter="${s}"><small>${s}</small><span class="number" style="color:${COLORS[i]}">${c[i]}</span></button>`).join("")}</div><h2>Current workload</h2>${active.map(card).join("") || '<div class="card empty muted">No active repair orders. Add your first RO to get started.</div>'}<button class="primary full" data-add>+ New repair order</button>`;
+    } else if (page === "hours") {
+      html = hoursView();
     } else if (page === "log") {
       const list = records
         .filter(
@@ -182,7 +208,7 @@ if (typeof document !== "undefined") {
         .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
       html = `<h2>Repair order log</h2><div class="card stack"><label>Search<input id="search" value="${esc(search)}" placeholder="RO, tag, vehicle or advisor"></label><label>Status<select id="filter">${options(["All", ...STATUSES], filter)}</select></label></div>${list.map(card).join("") || '<div class="card empty muted">No matching repair orders.</div>'}<button class="primary full" data-add>+ New repair order</button>`;
     } else {
-      html = `<h2>Settings</h2><div class="card stack"><h3>Local data</h3><p class="muted">Your repair orders are stored in this browser only. No account, cloud sync or TechLog integration.</p><button id="export">Export JSON backup</button><small>Clearing browser data can erase records. Export regularly. Do not include customer personal information.</small></div><div class="card stack"><h3>Reset data</h3><p class="muted">Permanently delete all active and completed repair orders stored in TechStatus on this device. Export a backup first if needed.</p><button class="danger" id="resetData" ${records.length === 0 ? "disabled" : ""}>Clear all data</button></div><div class="card"><h3>TechStatus V0.2.0</h3><p class="muted">Independent application · TechLog Suite</p></div>`;
+      html = `<h2>Settings</h2><div class="card stack"><h3>Local data</h3><p class="muted">Your repair orders are stored in this browser only. No account, cloud sync or TechLog integration.</p><button id="export">Export JSON backup</button><small>Clearing browser data can erase records. Export regularly. Do not include customer personal information.</small></div><div class="card stack"><h3>Reset data</h3><p class="muted">Permanently delete all active and completed repair orders stored in TechStatus on this device. Export a backup first if needed.</p><button class="danger" id="resetData" ${records.length === 0 ? "disabled" : ""}>Clear all data</button></div><div class="card"><h3>TechStatus V0.3.0</h3><p class="muted">Independent application · TechLog Suite</p></div>`;
     }
     $("view").innerHTML = html;
   }
@@ -299,7 +325,14 @@ if (typeof document !== "undefined") {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.hasAttribute("data-add")) openEditor();
-    if (b.dataset.edit) openEditor(b.dataset.edit);
+    if (b.dataset.edit) {
+      openEditor(b.dataset.edit);
+      if (b.hasAttribute("data-line")) {
+        const line = $("lines").children[Number(b.dataset.line)];
+        line.querySelector("[data-line-hours]").focus();
+        line.scrollIntoView({ block: "center" });
+      }
+    }
     if (b.dataset.filter) {
       page = "log";
       filter = b.dataset.filter;
@@ -355,50 +388,18 @@ if (typeof document !== "undefined") {
   };
   $("view").addEventListener("change", (e) => {
     const t = e.target;
-    if (t.matches("[data-hours],[data-check]")) {
+    if (t.matches("[data-check]")) {
+      const key = t.dataset.check;
       const r = records?.find((r) => r.id === t.dataset.ro);
-      if (!r) return;
-      let next = { ...r, updatedAt: new Date().toISOString() };
-      if (t.hasAttribute("data-hours")) {
-        const i = Number(t.dataset.hours);
-        if (!r.lines[i]) return;
-        if (t.validity.badInput || !validHours(t.value)) {
-          t.value = r.lines[i].hours ?? "";
-          notify("Enter valid nonnegative labor hours");
-          return;
-        }
-        next.lines = r.lines.map((l, j) =>
-          i === j ? { ...l, hours: t.value } : l,
-        );
-      } else {
-        if (!CHECKS.some(([key]) => key === t.dataset.check)) return;
-        next[t.dataset.check] = t.checked;
-      }
-      if (
-        save(
-          records.map((x) => (x.id === r.id ? next : x)),
-          false,
-        )
-      ) {
-        t.closest("article").querySelector("[data-total]").textContent =
-          hoursTotal(next.lines);
-        notify("Saved");
-      } else {
-        if (t.hasAttribute("data-hours"))
-          t.value = r.lines[Number(t.dataset.hours)].hours ?? "";
-        else t.checked = r[t.dataset.check] === true;
-      }
+      if (!r || !CHECKS.some(([name]) => name === key)) return;
+      const next = { ...r, updatedAt: new Date().toISOString(), [key]: t.checked };
+      if (save(records.map((x) => x === r ? next : x), false)) notify("Saved");
+      else t.checked = r[key] === true;
       return;
     }
     if (e.target.id === "filter") {
       filter = e.target.value;
       render();
-    }
-  });
-  $("view").addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && e.target.matches("[data-hours]")) {
-      e.preventDefault();
-      e.target.blur();
     }
   });
   $("view").addEventListener("input", (e) => {

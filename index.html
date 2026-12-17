@@ -8,13 +8,13 @@
     <style>
       :root {
         color-scheme: dark;
-        --bg: #0b1220;
-        --card: #152235;
-        --border: #26364b;
-        --text: #e5edf8;
-        --muted: #a5b4c8;
-        --accent: #38bdf8;
-        --input: #0e192a;
+        --bg: #151920;
+        --card: #151a22df;
+        --border: #ffffff30;
+        --text: #fff;
+        --muted: #d3dce3;
+        --accent: #d5edf6;
+        --input: #292f39;
       }
       * {
         box-sizing: border-box;
@@ -26,6 +26,16 @@
         font:
           16px system-ui,
           sans-serif;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(180deg, #10151d33, #10131bce 78%),
+          url("facets.svg") center top / 360px 208px,
+          radial-gradient(ellipse at 65% -15%, #a4bac3, #485362 48%, #20232d);
       }
       main {
         max-width: 680px;
@@ -98,7 +108,7 @@
       textarea {
         font: inherit;
         color: inherit;
-        border: 1px solid #40536b;
+        border: 1px solid #64707d;
         border-radius: 9px;
         background: var(--input);
         padding: 11px;
@@ -153,12 +163,12 @@
         max-width: 680px;
         margin: auto;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: 1.35fr repeat(4, 1fr);
         gap: 5px;
       }
       nav button {
-        font-size: 12px;
-        padding: 8px 2px;
+        font-size: clamp(10px, 3vw, 13px);
+        padding: 8px 0;
       }
       nav button[aria-current="page"] {
         color: var(--accent);
@@ -201,7 +211,7 @@
         bottom: 82px;
         left: 50%;
         transform: translateX(-50%);
-        background: #26364b;
+        background: #ffffff30;
         padding: 10px 16px;
         border-radius: 9px;
         z-index: 10;
@@ -233,32 +243,43 @@
         margin: 0 0 9px;
         color: var(--muted);
       }
-      .labor-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 92px;
-        gap: 12px;
-        align-items: center;
-        padding: 8px 0;
-        border-bottom: 1px solid var(--border);
+      #view > h2:first-child + .card:has(.number.accent) {
+        --card: #152235;
+        --border: #26364b;
+        --muted: #a5b4c8;
+        --accent: #38bdf8;
       }
-      .labor-row strong {
-        font-size: 13px;
+      .grid .card[data-filter] {
+        background: #152235;
+        border-color: #26364b;
+        --muted: #a5b4c8;
       }
-      .labor-row p {
-        margin: 4px 0 0;
-        overflow-wrap: anywhere;
-        font-size: 14px;
-      }
-      .labor-total {
+      nav { background: #101319; }
+      nav button { background: transparent; border-color: transparent; }
+      nav button[aria-current="page"] { background: #ffffff14; }
+      header small { color: white; }
+      header { text-shadow: 0 1px 5px #111; }
+      h2 { font-weight: 500; letter-spacing: .04em; }
+      .subtotal, .source {
         display: flex;
-        justify-content: flex-end;
-        gap: 5px;
-        margin: 12px 0 16px;
-        font-size: 14px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-variant-numeric: tabular-nums;
       }
-      .labor-total strong {
-        color: var(--accent);
+      .source {
+        width: 100%;
+        background: transparent;
+        border: 0;
+        border-top: 1px solid var(--border);
+        border-radius: 0;
+        padding: 12px 0;
+        text-align: left;
+        font-weight: 400;
+        overflow-wrap: anywhere;
       }
+      .source strong { color: var(--accent); }
+      .source:hover { background: #ffffff0d; }
       .checklist {
         display: flex;
         flex-wrap: wrap;
@@ -285,7 +306,7 @@
     <main>
       <header>
         <h1>Tech<span class="accent">Status</span></h1>
-        <small>Built for technicians. · V0.2.0</small>
+        <small>Built for technicians. · V0.3.0</small>
       </header>
       <p id="storageError" class="error" role="alert" hidden></p>
       <section id="view"></section>
@@ -295,6 +316,7 @@
         <button data-page="dashboard">Dashboard</button
         ><button data-page="log">RO Log</button
         ><button id="addNav">+ Add RO</button
+        ><button data-page="hours">Hours</button
         ><button data-page="settings">Settings</button>
       </div>
     </nav>
@@ -384,6 +406,6 @@
       </div>
     </dialog>
     <div id="toast" class="toast" role="status" hidden></div>
-    <script src="app.js?v=0.2.0"></script>
+    <script src="app.js?v=0.3.0"></script>
   </body>
 </html>

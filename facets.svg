@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="208" viewBox="0 0 360 208">
+  <defs>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".18"/>
+      <stop offset="1" stop-color="white" stop-opacity=".01"/>
+    </linearGradient>
+    <g id="facet">
+      <path fill="url(#light)" d="M0 0l90-52 90 52-90 52z"/>
+      <path fill="#101322" opacity=".15" d="M0 0l90 52v104L0 104z"/>
+    </g>
+  </defs>
+  <use href="#facet"/><use href="#facet" x="180"/>
+  <use href="#facet" y="208"/><use href="#facet" x="180" y="208"/>
+  <use href="#facet" x="-90" y="104"/><use href="#facet" x="90" y="104"/><use href="#facet" x="270" y="104"/>
+  <use href="#facet" x="-90" y="-104"/><use href="#facet" x="90" y="-104"/><use href="#facet" x="270" y="-104"/>
+</svg>
