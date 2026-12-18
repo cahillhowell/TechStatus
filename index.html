@@ -34,7 +34,7 @@
         z-index: -1;
         background:
           linear-gradient(180deg, #10151d33, #10131bce 78%),
-          url("facets.svg") center top / 360px 208px,
+          url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22208%22%20viewBox%3D%220%200%20360%20208%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22light%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22white%22%20stop-opacity%3D%22.18%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.01%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cg%20id%3D%22facet%22%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22url(%23light)%22%20d%3D%22M0%200l90-52%2090%2052-90%2052z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23101322%22%20opacity%3D%22.15%22%20d%3D%22M0%200l90%2052v104L0%20104z%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cuse%20href%3D%22%23facet%22%2F%3E%3Cuse%20href%3D%22%23facet%22%20x%3D%22180%22%2F%3E%0A%20%20%3Cuse%20href%3D%22%23facet%22%20y%3D%22208%22%2F%3E%3Cuse%20href%3D%22%23facet%22%20x%3D%22180%22%20y%3D%22208%22%2F%3E%0A%20%20%3Cuse%20href%3D%22%23facet%22%20x%3D%22-90%22%20y%3D%22104%22%2F%3E%3Cuse%20href%3D%22%23facet%22%20x%3D%2290%22%20y%3D%22104%22%2F%3E%3Cuse%20href%3D%22%23facet%22%20x%3D%22270%22%20y%3D%22104%22%2F%3E%0A%20%20%3Cuse%20href%3D%22%23facet%22%20x%3D%22-90%22%20y%3D%22-104%22%2F%3E%3Cuse%20href%3D%22%23facet%22%20x%3D%2290%22%20y%3D%22-104%22%2F%3E%3Cuse%20href%3D%22%23facet%22%20x%3D%22270%22%20y%3D%22-104%22%2F%3E%0A%3C%2Fsvg%3E%0A") center top / 360px 208px,
           radial-gradient(ellipse at 65% -15%, #a4bac3, #485362 48%, #20232d);
       }
       main {
@@ -300,13 +300,34 @@
         margin: 0;
         accent-color: var(--accent);
       }
-    </style>
+    .bar,.metrics{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.bar button,.ledger button{width:auto;font-size:14px;padding:8px}
+.bar button[aria-pressed=true],#importBtn{background:#c5e9ff;color:#102436}
+.summary{background:linear-gradient(120deg,#1b3043,#17202b)}
+.summary small,.detail small{overflow-wrap:anywhere}
+.metrics{margin:18px 0 8px}
+.metrics strong{display:block;font-size:clamp(18px,4vw,26px)}
+.metrics strong small{font-size:12px}
+.metrics div:nth-child(2),.done b{color:#78ebbe}
+.metrics div:last-child{color:#ffd08a}
+progress{width:100%;height:9px;accent-color:#65dfae;display:block;margin:0 0 8px}
+.ledger,.entry,.detail{display:grid;grid-template-columns:24% 14% 29% 19% 14%;align-items:center}
+.ledger{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#161e29;margin:12px 0;font-variant-numeric:tabular-nums}
+.ledger .th{padding:4px 0;border:0;border-radius:0;font-size:13px;background:#273547}
+.ledger .th:hover,.ledger button.detail:hover{background:#32455a}
+.entry{grid-column:1/-1;border-top:1px solid var(--border)}
+.ledger .detail{grid-column:1/5;grid-template-columns:28% 16% 34% 22%;width:100%;border:none;background:transparent;font-size:14px;font-weight:400;padding:12px 0;text-align:center;overflow-wrap:anywhere;row-gap:5px}
+.detail small{grid-column:1/-1;text-align:left;padding-left:5%;color:#adbed1}
+.entry input{width:21px;height:21px;justify-self:center;accent-color:#78ebbe;cursor:pointer}
+.done{background:#15302e}
+@media(max-width:460px){.ledger .th,.bar button{font-size:12px}.ledger .detail{font-size:13px}.summary{padding:10px}.bar h2{font-size:21px}}
+.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border);font-size:14px;overflow-wrap:anywhere}.task input{width:20px;height:20px;flex:none;accent-color:#78ebbe}.task small{margin-left:auto;white-space:nowrap}button:disabled{opacity:.5}#decision{max-height:85vh;overflow:auto}#decisionBody{line-height:1.5;overflow-wrap:anywhere}</style>
   </head>
   <body>
     <main>
       <header>
         <h1>Tech<span class="accent">Status</span></h1>
-        <small>Built for technicians. · V0.3.0</small>
+        <small>Built for technicians. · V0.4.0</small>
       </header>
       <p id="storageError" class="error" role="alert" hidden></p>
       <section id="view"></section>
@@ -394,7 +415,7 @@
     </dialog>
     <dialog id="resetDialog" aria-labelledby="resetTitle">
       <div class="stack">
-        <h2 id="resetTitle">Clear all TechStatus data?</h2>
+        <h2 id="resetTitle">Clear all TechStatus weeks?</h2>
         <p id="resetMessage"></p>
         <p class="muted">
           This cannot be undone. TechLog will not be affected.
@@ -406,6 +427,7 @@
       </div>
     </dialog>
     <div id="toast" class="toast" role="status" hidden></div>
-    <script src="app.js?v=0.3.0"></script>
+    <dialog id="decision"><div class="stack"><h2 id="decisionTitle"></h2><div id="decisionBody"></div><button class="primary" id="agree"></button><button id="dismiss">Cancel</button></div></dialog><script src="app.js?v=0.4.0"></script>
   </body>
 </html>
+

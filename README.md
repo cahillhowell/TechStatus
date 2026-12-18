@@ -1,4 +1,4 @@
-# TechStatus V0.3.0
+# TechStatus V0.4.0
 Standalone repair order status tracker for technicians, part of TechLog Suite. No integration with TechLog, network service, or shared data.
 
 ## Run
@@ -11,3 +11,9 @@ Test the site via Github Pages! https://cahillhowell.github.io/TechStatus/
 - v0.1.3 - Added clear data function to settings tab
 - v0.2.0 - Larger update - check boxes to assist with status, labor hours available to track per repair order per line
 - v0.3.0 - Added Hours totals by payment type with links to each RO line. Simplified RO cards, renamed Video MPI completed, and introduced a geometric background while preserving dashboard status colors.
+- v0.4.0 - Weekly rollover, per-line completion and payment, payroll review, sortable hours, and Video MPI tracking.
+
+## Weekly workflow
+Data stays in this browser. On upgrade, existing orders enter the current Monday–Sunday week. Check completed lines on open orders before starting a new week. Completed orders initially count all lines as finished. Payment always requires separate confirmation.
+
+Start new week moves unfinished work forward. Review pending weeks from the dashboard, confirm each payment, then finalize. Reopen to correct a finalized week. Export saves the selected week. Import creates a separate payroll report for completed work only. It does not restore work in progress.
