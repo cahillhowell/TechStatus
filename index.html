@@ -327,7 +327,7 @@ progress{width:100%;height:9px;accent-color:#65dfae;display:block;margin:0 0 8px
     <main>
       <header>
         <h1>Tech<span class="accent">Status</span></h1>
-        <small>Built for technicians. · V0.4.0</small>
+        <small>Built for technicians. · V0.4.1</small>
       </header>
       <p id="storageError" class="error" role="alert" hidden></p>
       <section id="view"></section>
@@ -384,11 +384,9 @@ progress{width:100%;height:9px;accent-color:#65dfae;display:block;margin:0 0 8px
           ></textarea>
         </label>
         <div>
-          <div class="row between">
-            <h3>Repair lines</h3>
-            <button type="button" id="addLine">+ Add line</button>
-          </div>
+          <h3>Repair lines</h3>
           <div id="lines"></div>
+          <button type="button" id="addLine" style="width:100%;margin-top:12px;min-height:46px">+ Add line</button>
         </div>
         <p id="formError" role="alert" class="error"></p>
         <button class="primary" type="submit">Save repair order</button
@@ -427,7 +425,7 @@ progress{width:100%;height:9px;accent-color:#65dfae;display:block;margin:0 0 8px
       </div>
     </dialog>
     <div id="toast" class="toast" role="status" hidden></div>
-    <dialog id="decision"><div class="stack"><h2 id="decisionTitle"></h2><div id="decisionBody"></div><button class="primary" id="agree"></button><button id="dismiss">Cancel</button></div></dialog><script src="app.js?v=0.4.0"></script>
+    <dialog id="decision"><div class="stack"><h2 id="decisionTitle"></h2><div id="decisionBody"></div><button class="primary" id="agree"></button><button id="dismiss">Cancel</button></div></dialog><script src="app.js?v=0.4.1"></script>
   </body>
 </html>
 
