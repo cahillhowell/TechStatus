@@ -321,13 +321,20 @@ progress{width:100%;height:9px;accent-color:#65dfae;display:block;margin:0 0 8px
 .entry input{width:21px;height:21px;justify-self:center;accent-color:#78ebbe;cursor:pointer}
 .done{background:#15302e}
 @media(max-width:460px){.ledger .th,.bar button{font-size:12px}.ledger .detail{font-size:13px}.summary{padding:10px}.bar h2{font-size:21px}}
-.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border);font-size:14px;overflow-wrap:anywhere}.task input{width:20px;height:20px;flex:none;accent-color:#78ebbe}.task small{margin-left:auto;white-space:nowrap}button:disabled{opacity:.5}#decision{max-height:85vh;overflow:auto}#decisionBody{line-height:1.5;overflow-wrap:anywhere}</style>
+.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border);font-size:14px;overflow-wrap:anywhere}.task input{width:20px;height:20px;flex:none;accent-color:#78ebbe}.task small{margin-left:auto;white-space:nowrap}button:disabled{opacity:.5}#decision{max-height:85vh;overflow:auto}#decisionBody{line-height:1.5;overflow-wrap:anywhere}
+.category-summary{margin:12px 0}
+.category-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0 10px}
+.category-metrics>div+div{border-left:1px solid #ffffff30;padding-left:10px}
+.category-metrics strong{display:block;font-size:clamp(18px,4.5vw,26px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.category-metrics strong small{font-size:12px}
+.category-metrics div>small{font-size:clamp(11px,3vw,14px)}
+</style>
   </head>
   <body>
     <main>
       <header>
         <h1>Tech<span class="accent">Status</span></h1>
-        <small>Built for technicians. · V0.4.1</small>
+        <small>Built for technicians. · V0.4.2</small>
       </header>
       <p id="storageError" class="error" role="alert" hidden></p>
       <section id="view"></section>
@@ -425,7 +432,7 @@ progress{width:100%;height:9px;accent-color:#65dfae;display:block;margin:0 0 8px
       </div>
     </dialog>
     <div id="toast" class="toast" role="status" hidden></div>
-    <dialog id="decision"><div class="stack"><h2 id="decisionTitle"></h2><div id="decisionBody"></div><button class="primary" id="agree"></button><button id="dismiss">Cancel</button></div></dialog><script src="app.js?v=0.4.1"></script>
+    <dialog id="decision"><div class="stack"><h2 id="decisionTitle"></h2><div id="decisionBody"></div><button class="primary" id="agree"></button><button id="dismiss">Cancel</button></div></dialog><script src="app.js?v=0.4.2"></script>
   </body>
 </html>
 
