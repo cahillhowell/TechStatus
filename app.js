@@ -277,6 +277,10 @@ if (typeof document !== "undefined") (function init(){
     <div class="metrics">${[['Completed',sum(completed)],['Paid',sum(rows.filter(x=>x.paid))],['Unchecked',sum(pending)]].map(([label,v])=>`<div><small>${label}</small><strong>${v} <small>hr</small></strong></div>`).join('')}</div>
     <progress max="${completed.length||1}" value="${completed.length-pending.length}"></progress>
     <small>${completed.length-pending.length} of ${completed.length} completed lines confirmed${missing?' · '+missing+' missing hours (excluded from totals)':''}</small></section>
+    <section class="card summary category-summary" aria-label="Completed hours by pay type">
+    <strong>Hours by pay type</strong>
+    <div class="category-metrics">${['Warranty','Internal','Customer pay'].map(t=>`<div><small>${t==='Customer pay'?'Customer Pay':t}</small><strong>${sum(completed.filter(x=>x.type===t))} <small>hr</small></strong></div>`).join('')}</div>
+    <small>Completed hours</small></section>
     <div class="bar"><button id="group" aria-pressed="${byType}">Group by pay type</button><button id="remaining" aria-pressed="${unpaid}">Unchecked only</button></div>
     ${!sorted.length?'<p class="card">'+(rows.length?'No completed lines awaiting payment.':'No repair lines.')+'</p>':byType?TYPES.map(t=>{const part=sorted.filter(x=>x.type===t);return part.length?`<h3 class="bar">${t}<span>${sum(part)} hr</span></h3>${table(part)}`:''}).join(''):table(sorted)}
     <small>Tap a heading to sort. Import a TechStatus JSON backup to review it separately. Only completed lines count toward production and can be marked paid.</small>`;
