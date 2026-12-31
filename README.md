@@ -1,8 +1,6 @@
 # TechStatus V0.4.2
 Standalone repair order status tracker for technicians, part of TechLog Suite. No integration with TechLog, network service, or shared data.
 
-SITE IS CURRENTLY NOT UPDATING TO LATEST BUILD. WILL REMOVE THIS MESSAGE WHEN THE PAGE REFLECTS CURRENT UPDATES
-
 ## Run
 Test the site via Github Pages! https://cahillhowell.github.io/TechStatus/
 
